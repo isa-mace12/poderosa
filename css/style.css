@@ -1,0 +1,208 @@
+body { font-family: 'Alice', serif; background-color: #fffafb; color: #555; }
+
+/* Banner */
+.fh5co-cover {
+  height: 500px;
+  background-size: cover;
+  background-position: center;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(191, 159, 191, 0.61); }
+.display-tc { position: relative; z-index: 10; color: #fff; text-align: center; }
+h1 { font-family: 'Sacramento', cursive; font-size: 90px; margin: 0; }
+h2 { font-weight: 300; font-size: 24px; letter-spacing: 2px; }
+
+/* Timeline e Fotos Quadradas Maiores */
+.timeline { list-style: none; padding: 40px 0; position: relative; }
+.timeline:before {
+  top: 0; bottom: 0; position: absolute; content: " "; width: 2px; background-color: #f1f1f1; left: 50%; margin-left: -1.5px;
+}
+
+.timeline > li { margin-bottom: 80px; position: relative; min-height: 200px; }
+
+/* A FOTO QUADRADA MAIOR */
+.timeline-badge {
+  width: 200px !important;
+  height: 200px !important;
+  position: absolute;
+  top: 0; left: 50%;
+  margin-left: -100px !important; /* Metade da largura */
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px; /* Cantos quadrados com leve arredondamento */
+  border: 6px solid #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+
+.timeline-panel {
+  width: 40%;
+  float: left;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 20px rgba(0,0,0,0.05);
+  position: relative;
+}
+
+.timeline-inverted > .timeline-panel { float: right; text-align: left; }
+
+.timeline-title { font-family: 'Sacramento', cursive; font-size: 35px; color: #d63384; margin-top: 0; }
+.timeline-body p { line-height: 1.8; font-size: 16px; color: #666; text-align: justify; }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .timeline:before { left: 40px; }
+  .timeline-panel { width: calc(100% - 90px); float: right; }
+  .timeline-badge { width: 80px !important; height: 80px !important; left: 40px; margin-left: -40px !important; }
+}
+
+/* Estilização da Carta da Brenda */
+.secao-carta {
+  padding: 100px 20px;
+  background-color: #fffafb; /* Fundo levemente rosado */
+}
+
+.envelope-carta {
+  background: #ffffff;
+  padding: 60px;
+  border-radius: 5px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+  border-left: 5px solid #d63384; /* Detalhe lateral rosa */
+  position: relative;
+}
+
+.titulo-carta {
+  font-family: 'Sacramento', cursive;
+  font-size: 50px;
+  color: #d63384;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.corpo-texto p {
+  font-family: 'Alice', serif;
+  font-size: 19px;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 20px;
+  text-align: justify;
+}
+
+.assinatura {
+  margin-top: 50px;
+  text-align: right;
+}
+
+.assinatura p {
+  margin-bottom: 0;
+  font-style: italic;
+}
+
+.assinatura h3 {
+  font-family: 'Sacramento', cursive;
+  font-size: 45px;
+  color: #d63384;
+  margin-top: -10px;
+}
+
+/* Ajuste Mobile */
+@media (max-width: 768px) {
+  .envelope-carta { padding: 30px; }
+  .titulo-carta { font-size: 35px; }
+  .corpo-texto p { font-size: 17px; }
+}
+
+#footer-simples {
+  text-align: center;
+  padding: 30px;
+  font-size: 12px;
+  color: #bbb;
+}
+/* Ajuste para o vídeo dentro do bloco da carta */
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* Mantém a proporção 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+  margin: 20px 0;
+}
+
+.video-wrapper iframe,
+.video-wrapper video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Contentor para o vídeo local */
+.video-wrapper {
+  width: 100%;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  margin: 20px 0;
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: auto; /* Mantém a proporção original do teu vídeo */
+  display: block;
+}
+
+
+/* Configuração do fundo de corações */
+.coracoes-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1; /* Fica atrás de todo o conteúdo */
+  pointer-events: none; /* Não interfere nos cliques */
+}
+
+.coracao {
+  position: absolute;
+  bottom: -50px;
+  color: rgba(214, 51, 132, 0.2); /* Rosa suave com transparência */
+  font-size: 24px;
+  user-select: none;
+  animation: subir 10s linear infinite;
+}
+
+/* Animação para subir e balançar */
+@keyframes subir {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Posições e atrasos diferentes para cada coração parecer natural */
+.coracao:nth-child(1) { left: 10%; animation-duration: 12s; font-size: 20px; }
+.coracao:nth-child(2) { left: 25%; animation-duration: 15s; animation-delay: 2s; }
+.coracao:nth-child(3) { left: 40%; animation-duration: 10s; animation-delay: 4s; font-size: 30px; }
+.coracao:nth-child(4) { left: 55%; animation-duration: 18s; animation-delay: 1s; }
+.coracao:nth-child(5) { left: 70%; animation-duration: 14s; animation-delay: 3s; font-size: 25px; }
+.coracao:nth-child(6) { left: 85%; animation-duration: 11s; animation-delay: 5s; }
+.coracao:nth-child(7) { left: 15%; animation-duration: 16s; animation-delay: 7s; }
+.coracao:nth-child(8) { left: 80%; animation-duration: 13s; animation-delay: 8s; }
